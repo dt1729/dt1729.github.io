@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: Hardware Engineer @ Amazon Robotics
+subtitle: Robotics Hardware Engineer @ Amazon Robotics
 
 profile:
   align: right
@@ -17,7 +17,7 @@ selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true  # includes social icons at the bottom of the page
 ---
 
-I am a Hardware Engineer at __Amazon Robotics__ in Westborough, MA, where I design and deploy robotic workcells for manipulation programs — spanning motor drives, motion controllers, and safety-rated EtherCAT control. My work covers low-level embedded systems (CANOpen, FSoE/SoE) through software tooling (Python HMI libraries, GenICam camera drivers).
+I am a Robotics Hardware Engineer at __Amazon Robotics__ in Westborough, MA, where I design and deploy robotic workcells for manipulation programs — spanning motor drives, motion controllers, and safety-rated EtherCAT control. My work covers low-level embedded systems (CANOpen, FSoE/SoE) through software tooling (Python HMI libraries, GenICam camera drivers).
 
 My interests lie broadly in __robotics and autonomous systems__: motion planning, state estimation, multi-agent control, and the full stack from sensor to actuator. I hold an M.S. in Electrical Engineering from the __University of Colorado Boulder__, where I researched LLM-based root cause analysis for robotic behavior trees at the [CAIRO Lab](https://cairo-lab.github.io/), and worked on kinodynamic planning, trajectory optimization, and multi-agent formation control.
 

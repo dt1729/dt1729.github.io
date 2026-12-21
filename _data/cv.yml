@@ -29,7 +29,7 @@
 - title: Experience
   type: time_table
   contents:
-    - title: Hardware Engineer
+    - title: Robotics Hardware Engineer
       institution: Amazon Robotics, Westborough, MA
       year: Jan 2024 – Present
       description:
@@ -38,7 +38,7 @@
         - Developed FSoE/SoE safety-rated motion control solutions meeting functional safety requirements.
         - Deployed 10+ workcells across manipulation R&D programs.
         - Authored Python HMI library replacing legacy LabVIEW system, eliminating vendor lock-in.
-    - title: Hardware Test Engineer Intern
+    - title: Robotics Hardware Engineering Intern
       institution: Amazon Robotics, Westborough, MA
       year: May – Aug 2023
       description:
