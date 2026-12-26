@@ -15,6 +15,11 @@ observer/plotter layer for control-signal analysis.
 Seven degrees of freedom per arm, torque-level actuation. The same gravity
 model serves both the simulation path and a CAN hardware path.
 
+**Update, December 2026:** the project now has
+[interactive documentation](/openarm_control/), where you can change the gains
+on a simulated joint in the browser, and a [desktop gain tuner](#gain-tuner).
+Building them also turned up [the real cause of joint 5's limit cycle](#joint-damping).
+
 <!-- Plain <img> rather than figure.html: the responsive-image pipeline
      converts to webp, which drops animation and emits 0-byte files for GIFs. -->
 <div class="row mt-3">
@@ -249,6 +254,30 @@ Traces persist to `.npz` through `Observer.save()` and reload with
 
 ---
 
+### Gain tuner
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        {% include figure.html path="assets/img/openarm_control/tuner.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+    </div>
+</div>
+<div class="caption">
+    Joint 7 on the 12 s step: gains from inertia and damping (blue) against the
+    config gains (orange).
+</div>
+
+The tuner is a pywebview window around the same controller code. It can spawn a
+real-time simulation in the MuJoCo viewer that picks up every slider change, run
+headless step tests, and sweep one gain on one joint. Saving edits only the
+changed lines of `sim_config.yaml`, so its comments survive.
+
+```bash
+pip install -r tuner/requirements.txt
+python tuner/app.py
+```
+
+---
+
 ### Hardware path
 
 `GravityCompensation` targets the physical arm through `openarm_can`: it
@@ -308,6 +337,29 @@ wind-up — plus position `kp` 3.33 → 10 took settling from *never* to 3.0 s a
 ripple from 0.283 rad to 0.00057 rad. Adding position-loop D changed the result
 by 3%, so it stayed at zero: once the inner loop was fast enough, there was no
 lag left for derivative action to anticipate.
+
+#### Joint damping
+
+*Added December 2026.* The inertia rule assumes `M q̈ = τ`, but the MuJoCo model
+also puts 0.4 Nm·s/rad of viscous damping on every joint. On joint 5 that is
+about eight times the `kp` the rule produced, so `kp` supplied only 11% of the
+torque needed to hold a speed and the slow integrator had to supply the rest.
+The inner loop ended up slower than the outer one, and the two oscillated.
+Removing joint friction in simulation lets the oscillation die out, so friction
+is what keeps it going.
+
+Sizing the gain as `kp = M_eff / tau_v + 4b`, where `b` is the damping, with
+`ki = kp / 0.2` and position `kp = 10`, fixes every joint with one rule. On the
+same 12 s step:
+
+| Worst joint | Config gains | Inertia plus damping |
+|---|---:|---:|
+| Peak tracking error | 70 mrad | **10 mrad** |
+| Time to stay within 10 mrad after arrival | 5.2 s | **0 s** |
+
+This is a simulation result. The model has no sensor noise, delay or gearbox
+flex, so the real arm will need lower gains. The shipped config still uses the
+original values.
 
 ---
 

@@ -194,7 +194,7 @@ defaults:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ['robots.txt']
+  exclude: ['robots.txt', 'openarm_control/index.html'] # the docs page is prebuilt
   uglifier_args:
     harmony: true
 
